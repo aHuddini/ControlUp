@@ -48,6 +48,32 @@ namespace ControlUp
             set => SetValue(ref _hideControllerName, value);
         }
 
+        // Fullscreen Settings
+        private bool _minimizeOnDisconnectInFullscreen = false;
+        private bool _restoreOnReconnectInFullscreen = true;
+        private int _minimizeOnDisconnectDelaySeconds = 3;
+
+        /// <summary>In Fullscreen mode, minimize Playnite when the last controller disconnects.</summary>
+        public bool MinimizeOnDisconnectInFullscreen
+        {
+            get => _minimizeOnDisconnectInFullscreen;
+            set => SetValue(ref _minimizeOnDisconnectInFullscreen, value);
+        }
+
+        /// <summary>Restore Fullscreen mode when a controller reconnects, if ControlUp minimized it.</summary>
+        public bool RestoreOnReconnectInFullscreen
+        {
+            get => _restoreOnReconnectInFullscreen;
+            set => SetValue(ref _restoreOnReconnectInFullscreen, value);
+        }
+
+        /// <summary>Grace period before minimizing (0-30s), so a brief Bluetooth drop doesn't minimize. Default: 3s.</summary>
+        public int MinimizeOnDisconnectDelaySeconds
+        {
+            get => _minimizeOnDisconnectDelaySeconds;
+            set => SetValue(ref _minimizeOnDisconnectDelaySeconds, Math.Max(0, Math.Min(30, value)));
+        }
+
         // Sound Settings
         //
         // Sounds are played by UniPlaySong, triggered via Constants.DetectSoundUri. ControlUp only
@@ -434,6 +460,10 @@ namespace ControlUp
                     HideControllerName == o.HideControllerName &&
                     EnableDetectSound == o.EnableDetectSound &&
                     EnableHotkeySound == o.EnableHotkeySound &&
+                    // Fullscreen Settings
+                    MinimizeOnDisconnectInFullscreen == o.MinimizeOnDisconnectInFullscreen &&
+                    RestoreOnReconnectInFullscreen == o.RestoreOnReconnectInFullscreen &&
+                    MinimizeOnDisconnectDelaySeconds == o.MinimizeOnDisconnectDelaySeconds &&
                     // Hotkey Settings
                     EnableHotkey == o.EnableHotkey &&
                     HotkeyCombo == o.HotkeyCombo &&

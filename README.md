@@ -4,7 +4,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.5.3-blue.svg" alt="Version"> <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License">
+  <img src="https://img.shields.io/badge/version-2.5.4-blue.svg" alt="Version"> <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License">
 </p>
 
 <p align="center">
@@ -22,7 +22,11 @@ Includes the option to skip the pop-up to let the user directly switch to fullsc
 
 *Currently Tested on an Xbox Series X USB/Wireless Controller*
 
-## What's New in 2.5.3
+## What's New in 2.5.4
+
+- **Fullscreen mode support** — optionally minimize Playnite when the last controller disconnects while in Fullscreen mode, and restore it when a controller reconnects. Includes a configurable delay so brief wireless dropouts are ignored (Settings → Fullscreen tab).
+
+Previously in 2.5.3:
 
 - **Sound notifications** — new Sound tab plays a sound when ControlUp is triggered, with separate toggles for controller connections and hotkeys. Requires [UniPlaySong](https://github.com/aHuddini/UniPlaySong) 1.7.2+, which provides the sound — choose it in UniPlaySong's Gamification settings, where the ControlUp sound must also be enabled.
 
@@ -52,6 +56,7 @@ See [CHANGELOG.md](CHANGELOG.md) for full version history.
 - **Backup & Restore**: Export all settings to a JSON file and import them back (Backup tab)
 - **Sound Notifications**: Play a sound on controller connection and/or hotkey, with separate toggles (requires UniPlaySong 1.7.2+)
 - **Controller Hotkey**: Button combos (Start+RB, Guide+Start, LB+RB, etc.) or single buttons with long press
+- **Fullscreen Minimize on Disconnect**: Minimize Playnite in Fullscreen mode when the last controller disconnects, restore on reconnect
 - **Controller Navigation**: D-pad/thumbsticks to navigate, A to confirm, B to cancel
 - **Style Presets**: Quick-apply color schemes for both pop-up and toast notifications
 - **Acrylic Blur**: Windows Composition API blur with customizable opacity, tint, and padding
@@ -147,7 +152,6 @@ The `.pext` file will be created in the `pext` folder.
 
 ### Libraries & Dependencies
 - **Playnite SDK 6.16.0** - Extension framework
-- **SDL2** - Controller detection and input mapping (zlib license)
 - **MaterialDesignThemes & MaterialDesignColors** - WPF UI components (MIT)
 - **Microsoft.Xaml.Behaviors.Wpf** - XAML behaviors (MIT)
 

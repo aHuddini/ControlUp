@@ -49,6 +49,10 @@ namespace ControlUp
 
         private bool _gameRunning = false;
 
+        // Fullscreen: minimize when the last controller disconnects, restore on reconnect
+        private DispatcherTimer _minimizeTimer = null;
+        private bool _minimizedByControlUp = false;
+
         public ControlUpPlugin(IPlayniteAPI playniteAPI) : base(playniteAPI)
         {
             try
@@ -84,6 +88,9 @@ namespace ControlUp
         public override void OnGameStarted(OnGameStartedEventArgs args)
         {
             _gameRunning = true;
+            // Playnite manages its own window around games from here on
+            StopMinimizeTimer();
+            _minimizedByControlUp = false;
             _fileLogger?.Info($"Game started: {args.Game?.Name}");
         }
 
@@ -176,10 +183,16 @@ namespace ControlUp
             var controllerId = args.Controller?.InstanceId;
             _fileLogger?.Info($"SDK OnControllerConnected: '{controllerName}' (ID: {controllerId})");
 
-            // Don't trigger if in fullscreen, popup showing, game already running or disabled
-            if (PlayniteApi.ApplicationInfo.Mode == ApplicationMode.Fullscreen || _popupShowing || _gameRunning)
+            if (PlayniteApi.ApplicationInfo.Mode == ApplicationMode.Fullscreen)
             {
-                _fileLogger?.Info("Ignoring connection - fullscreen, popup showing or game running");
+                OnFullscreenControllerConnected();
+                return;
+            }
+
+            // Don't trigger if popup showing, game already running or disabled
+            if (_popupShowing || _gameRunning)
+            {
+                _fileLogger?.Info("Ignoring connection - popup showing or game running");
                 return;
             }
 
@@ -218,6 +231,12 @@ namespace ControlUp
             var controllerName = args.Controller?.Name;
             _fileLogger?.Info($"SDK OnControllerDisconnected: {controllerName}");
 
+            if (PlayniteApi.ApplicationInfo.Mode == ApplicationMode.Fullscreen)
+            {
+                OnFullscreenControllerDisconnected();
+                return;
+            }
+
             // Check if any controllers are still connected
             var connectedControllers = PlayniteApi.GetConnectedControllers();
             bool anyConnected = (connectedControllers != null && connectedControllers.Count > 0) ||
@@ -228,6 +247,65 @@ namespace ControlUp
                 _fileLogger?.Info("All controllers disconnected - ready for reconnection");
                 _controllerWasConnected = false;
             }
+        }
+
+        /// <summary>
+        /// SDK-only check (no HID fallback): HID also sees devices Playnite ignores, like pads disabled
+        /// in Playnite's settings or virtual devices, which would keep Fullscreen from ever minimizing.
+        /// </summary>
+        private bool AnyEnabledControllerConnected()
+        {
+            var controllers = PlayniteApi.GetConnectedControllers();
+            return controllers != null && controllers.Any(c => c.Enabled);
+        }
+
+        private void OnFullscreenControllerDisconnected()
+        {
+            if (!Settings.Settings.MinimizeOnDisconnectInFullscreen || _gameRunning || AnyEnabledControllerConnected())
+                return;
+
+            int delayMs = Settings.Settings.MinimizeOnDisconnectDelaySeconds * 1000;
+            _fileLogger?.Info($"Fullscreen: all controllers disconnected - minimizing in {delayMs}ms");
+            StopMinimizeTimer();
+            _minimizeTimer = DelayedTrigger(delayMs, () =>
+            {
+                _minimizeTimer = null;
+                // Re-check: a game may have started during the grace period
+                if (_gameRunning || AnyEnabledControllerConnected())
+                    return;
+
+                var window = Application.Current?.MainWindow;
+                if (window == null || window.WindowState == WindowState.Minimized)
+                    return;
+
+                _fileLogger?.Info("Fullscreen: minimizing Playnite");
+                window.WindowState = WindowState.Minimized;
+                _minimizedByControlUp = true;
+            });
+        }
+
+        private void OnFullscreenControllerConnected()
+        {
+            // A reconnect inside the grace period cancels the pending minimize
+            StopMinimizeTimer();
+
+            if (!_minimizedByControlUp || !Settings.Settings.RestoreOnReconnectInFullscreen || _gameRunning)
+                return;
+
+            _minimizedByControlUp = false;
+            if (Application.Current?.MainWindow?.WindowState != WindowState.Minimized)
+                return;
+
+            // Launching the fullscreen exe again makes the running instance restore itself through
+            // Playnite's own window restore, which handles the foreground lock a plain Activate() can't.
+            _fileLogger?.Info("Fullscreen: controller reconnected - restoring Playnite");
+            StartPlayniteProcess("Playnite.FullscreenApp.exe");
+        }
+
+        private void StopMinimizeTimer()
+        {
+            _minimizeTimer?.Stop();
+            _minimizeTimer = null;
         }
 
         /// <summary>
@@ -490,7 +568,7 @@ namespace ControlUp
             }
         }
 
-        private void DelayedTrigger(int delayMs, Action action)
+        private DispatcherTimer DelayedTrigger(int delayMs, Action action)
         {
             DispatcherTimer timer = null;
             timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(delayMs) };
@@ -503,6 +581,7 @@ namespace ControlUp
             };
             timer.Tick += handler;
             timer.Start();
+            return timer;
         }
 
         private void TriggerFullscreenSwitch(FullscreenTriggerSource source, string controllerName = null)
@@ -582,47 +661,41 @@ namespace ControlUp
             {
                 // Alternative method: tells the running Playnite instance to switch modes via CLI flag.
                 // Use this if the default method causes crashes due to extension incompatibility.
-                string desktopExe = Path.Combine(PlayniteApi.Paths.ApplicationPath, "Playnite.DesktopApp.exe");
-                _fileLogger?.Info($"Switching to fullscreen (alternative) via: {desktopExe} --startfullscreen");
-
-                if (File.Exists(desktopExe))
-                {
-                    var startInfo = new System.Diagnostics.ProcessStartInfo
-                    {
-                        FileName = desktopExe,
-                        Arguments = "--startfullscreen --hidesplashscreen",
-                        UseShellExecute = false,
-                        WorkingDirectory = PlayniteApi.Paths.ApplicationPath
-                    };
-                    System.Diagnostics.Process.Start(startInfo);
-                    _fileLogger?.Info("Fullscreen switch command sent (alternative method)");
-                }
-                else
-                {
-                    _fileLogger?.Error($"Desktop app not found: {desktopExe}");
-                }
+                StartPlayniteProcess("Playnite.DesktopApp.exe", "--startfullscreen --hidesplashscreen");
             }
             else
             {
                 // Default method: launch the fullscreen app directly
-                string fullscreenExe = Path.Combine(PlayniteApi.Paths.ApplicationPath, "Playnite.FullscreenApp.exe");
-                _fileLogger?.Info($"Launching: {fullscreenExe}");
+                StartPlayniteProcess("Playnite.FullscreenApp.exe");
+            }
+        }
 
-                if (File.Exists(fullscreenExe))
+        private void StartPlayniteProcess(string exeName, string arguments = "")
+        {
+            string exePath = Path.Combine(PlayniteApi.Paths.ApplicationPath, exeName);
+            _fileLogger?.Info($"Launching: {exePath} {arguments}");
+
+            if (!File.Exists(exePath))
+            {
+                _fileLogger?.Error($"Playnite executable not found: {exePath}");
+                return;
+            }
+
+            try
+            {
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
                 {
-                    var startInfo = new System.Diagnostics.ProcessStartInfo
-                    {
-                        FileName = fullscreenExe,
-                        UseShellExecute = false,
-                        WorkingDirectory = PlayniteApi.Paths.ApplicationPath
-                    };
-                    System.Diagnostics.Process.Start(startInfo);
-                    _fileLogger?.Info("Fullscreen app launched");
-                }
-                else
-                {
-                    _fileLogger?.Error($"Fullscreen app not found: {fullscreenExe}");
-                }
+                    FileName = exePath,
+                    Arguments = arguments,
+                    UseShellExecute = false,
+                    WorkingDirectory = PlayniteApi.Paths.ApplicationPath
+                });
+            }
+            catch (Exception ex)
+            {
+                // e.g. SmartScreen/AV blocking the launch - don't let it bubble into Playnite's event loop
+                _fileLogger?.Error($"Failed to launch {exeName}: {ex.Message}");
+                Logger.Error(ex, $"ControlUp: Failed to launch {exeName}");
             }
         }
 
