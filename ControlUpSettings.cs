@@ -51,7 +51,7 @@ namespace ControlUp
         // Fullscreen Settings
         private bool _minimizeOnDisconnectInFullscreen = false;
         private bool _restoreOnReconnectInFullscreen = true;
-        private int _minimizeOnDisconnectDelaySeconds = 3;
+        private int _minimizeOnDisconnectDelaySeconds = 2;
 
         /// <summary>In Fullscreen mode, minimize Playnite when the last controller disconnects.</summary>
         public bool MinimizeOnDisconnectInFullscreen
@@ -67,7 +67,7 @@ namespace ControlUp
             set => SetValue(ref _restoreOnReconnectInFullscreen, value);
         }
 
-        /// <summary>Grace period before minimizing (0-30s), so a brief Bluetooth drop doesn't minimize. Default: 3s.</summary>
+        /// <summary>Grace period before minimizing (0-30s), so a brief Bluetooth drop doesn't minimize. Default: 2s.</summary>
         public int MinimizeOnDisconnectDelaySeconds
         {
             get => _minimizeOnDisconnectDelaySeconds;
