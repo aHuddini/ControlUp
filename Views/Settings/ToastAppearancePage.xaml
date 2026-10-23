@@ -1,0 +1,106 @@
+<UserControl x:Class="ControlUp.Views.Settings.ToastAppearancePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:ControlUp.Controls">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/ControlUp;component/Views/Settings/SettingsResources.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <ScrollViewer Style="{StaticResource CuPage}">
+        <StackPanel MaxWidth="820" HorizontalAlignment="Stretch">
+
+            <TextBlock Text="Toast appearance" Style="{StaticResource CuPageTitle}"/>
+            <TextBlock Style="{StaticResource CuPageSubtitle}"
+                       Text="Blur, border, accent bar and colours of toasts. A style preset on Layout sets all of these at once."/>
+
+            <Border Style="{StaticResource CuSectionBar}">
+                <TextBlock Text="BLUR" Style="{StaticResource CuSectionTitle}"/>
+            </Border>
+
+            <CheckBox Style="{StaticResource CuToggle}" Content="Enable blur"
+                      IsChecked="{Binding Settings.EnableToastBlur}"/>
+            <TextBlock Style="{StaticResource CuHint}"
+                       Text="Frosted glass behind each toast."/>
+
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,2">
+                <TextBlock Text="Blur opacity" Style="{StaticResource CuLabel}" Width="120"/>
+                <Slider Style="{StaticResource CuSlider}" Width="240" Minimum="0" Maximum="255"
+                        Value="{Binding Settings.ToastBlurOpacity}" IsEnabled="{Binding Settings.EnableToastBlur}"/>
+                <TextBlock Style="{StaticResource CuValue}" Text="{Binding Settings.ToastBlurOpacity, StringFormat='{}{0:0}'}"/>
+            </StackPanel>
+            <TextBlock Style="{StaticResource CuHintFlush}" Margin="0,4,0,10"
+                       Text="0-40 shows the most blur. Higher values are more opaque."/>
+
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,8">
+                <TextBlock Text="Blur tint" Style="{StaticResource CuLabel}" Width="120"/>
+                <controls:ColorPickerButton SelectedColor="{Binding Settings.ToastBlurTintColor}"/>
+            </StackPanel>
+
+            <Border Style="{StaticResource CuSectionBar}">
+                <TextBlock Text="BORDER" Style="{StaticResource CuSectionTitle}"/>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,8">
+                <TextBlock Text="Border" Style="{StaticResource CuLabel}" Width="120"/>
+                <controls:ColorPickerButton SelectedColor="{Binding Settings.ToastBorderColor}"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,2">
+                <TextBlock Text="Border thickness" Style="{StaticResource CuLabel}" Width="120"/>
+                <Slider Style="{StaticResource CuSlider}" Width="240" Minimum="0" Maximum="5"
+                        TickFrequency="0.5" IsSnapToTickEnabled="True"
+                        Value="{Binding Settings.ToastBorderThickness}"/>
+                <TextBlock Style="{StaticResource CuValue}" Text="{Binding Settings.ToastBorderThickness, StringFormat='{}{0:F1} px'}"/>
+            </StackPanel>
+            <TextBlock Style="{StaticResource CuHintFlush}" Margin="0,4,0,10"
+                       Text="0 turns the border off."/>
+
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,8">
+                <TextBlock Text="Border opacity" Style="{StaticResource CuLabel}" Width="120"/>
+                <Slider Style="{StaticResource CuSlider}" Width="240" Minimum="0" Maximum="255"
+                        Value="{Binding Settings.ToastBorderOpacity}"/>
+                <TextBlock Style="{StaticResource CuValue}" Text="{Binding Settings.ToastBorderOpacity, StringFormat='{}{0:0}'}"/>
+            </StackPanel>
+
+            <Border Style="{StaticResource CuSectionBar}">
+                <TextBlock Text="ACCENT BAR" Style="{StaticResource CuSectionTitle}"/>
+            </Border>
+
+            <CheckBox Style="{StaticResource CuToggle}" Content="Show an accent bar on the left"
+                      IsChecked="{Binding Settings.EnableToastAccentBar}"/>
+            <TextBlock Style="{StaticResource CuHint}"
+                       Text="A stripe in the accent colour down the toast's left edge."/>
+
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,8">
+                <TextBlock Text="Bar thickness" Style="{StaticResource CuLabel}" Width="120"/>
+                <Slider Style="{StaticResource CuSlider}" Width="240" Minimum="1" Maximum="10"
+                        TickFrequency="1" IsSnapToTickEnabled="True"
+                        Value="{Binding Settings.ToastAccentBarThickness}" IsEnabled="{Binding Settings.EnableToastAccentBar}"/>
+                <TextBlock Style="{StaticResource CuValue}" Text="{Binding Settings.ToastAccentBarThickness, StringFormat='{}{0:0} px'}"/>
+            </StackPanel>
+
+            <Border Style="{StaticResource CuSectionBar}">
+                <TextBlock Text="COLOURS" Style="{StaticResource CuSectionTitle}"/>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,8">
+                <TextBlock Text="Accent / title" Style="{StaticResource CuLabel}" Width="120"/>
+                <controls:ColorPickerButton SelectedColor="{Binding Settings.ToastAccentColor}"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,8">
+                <TextBlock Text="Text" Style="{StaticResource CuLabel}" Width="120"/>
+                <controls:ColorPickerButton SelectedColor="{Binding Settings.ToastTextColor}"/>
+            </StackPanel>
+
+            <Button Style="{StaticResource CuButton}" Content="Preview toast" Margin="0,18,0,0"
+                    Command="{Binding PreviewToastCommand}"/>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

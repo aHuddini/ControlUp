@@ -24,7 +24,8 @@ Includes the option to skip the pop-up to let the user directly switch to fullsc
 
 ## What's New in 2.5.4
 
-- **Fullscreen mode support** — optionally minimize Playnite when the last controller disconnects while in Fullscreen mode, and restore it when a controller reconnects. Includes a configurable delay so brief wireless dropouts are ignored (Settings → Fullscreen tab).
+- **Fullscreen mode support** — optionally minimize Playnite when the last controller disconnects while in Fullscreen mode, and restore it when a controller reconnects. Includes a configurable delay so brief wireless dropouts are ignored (Settings → Fullscreen).
+- **Settings redesign** — a new rail-and-pages settings layout matching UniPlaySong, SuperScroll and ImageRotater, with rarely-used options under Advanced and help under Help.
 
 Previously in 2.5.3:
 

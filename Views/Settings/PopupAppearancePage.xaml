@@ -1,0 +1,146 @@
+<UserControl x:Class="ControlUp.Views.Settings.PopupAppearancePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:ControlUp.Controls">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/ControlUp;component/Views/Settings/SettingsResources.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <ScrollViewer Style="{StaticResource CuPage}">
+        <StackPanel MaxWidth="820" HorizontalAlignment="Stretch">
+
+            <TextBlock Text="Pop-up appearance" Style="{StaticResource CuPageTitle}"/>
+            <TextBlock Style="{StaticResource CuPageSubtitle}"
+                       Text="Blur, colours and edges of the pop-up. A style preset on Layout sets all of these at once."/>
+
+            <Border Style="{StaticResource CuSectionBar}">
+                <TextBlock Text="BLUR" Style="{StaticResource CuSectionTitle}"/>
+            </Border>
+
+            <CheckBox Style="{StaticResource CuToggle}" Content="Enable blur"
+                      IsChecked="{Binding Settings.EnableBlur}"/>
+            <TextBlock Style="{StaticResource CuHint}"
+                       Text="Frosted glass behind the pop-up, using Windows' composition blur."/>
+
+            <StackPanel Orientation="Horizontal" Margin="32,0,0,2">
+                <TextBlock Text="Blur mode" Style="{StaticResource CuLabel}" Width="88"/>
+                <ComboBox Style="{StaticResource CuComboBox}" Width="300"
+                          SelectedIndex="{Binding Settings.BlurMode}"
+                          IsEnabled="{Binding Settings.EnableBlur}">
+                    <ComboBoxItem Content="Basic blur"/>
+                    <ComboBoxItem Content="Acrylic blur (Windows 10 1803+)"/>
+                </ComboBox>
+            </StackPanel>
+            <TextBlock Style="{StaticResource CuHintFlush}" Margin="120,4,0,10"
+                       Text="Acrylic is the frosted-glass look. Basic blur works on older systems."/>
+
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,8">
+                <TextBlock Text="Blur opacity" Style="{StaticResource CuLabel}" Width="120"/>
+                <Slider Style="{StaticResource CuSlider}" Width="240" Minimum="0" Maximum="255"
+                        Value="{Binding Settings.BlurOpacity}" IsEnabled="{Binding Settings.EnableBlur}"/>
+                <TextBlock Style="{StaticResource CuValue}" Text="{Binding Settings.BlurOpacity, StringFormat='{}{0:0}'}"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,8">
+                <TextBlock Text="Blur tint" Style="{StaticResource CuLabel}" Width="120"/>
+                <controls:ColorPickerButton SelectedColor="{Binding Settings.BlurTintColor}"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,2">
+                <TextBlock Text="Blur padding" Style="{StaticResource CuLabel}" Width="120"/>
+                <Slider Style="{StaticResource CuSlider}" Width="240" Minimum="0" Maximum="50"
+                        Value="{Binding Settings.BlurWindowPadding}"/>
+                <TextBlock Style="{StaticResource CuValue}" Text="{Binding Settings.BlurWindowPadding, StringFormat='{}{0:0} px'}"/>
+            </StackPanel>
+            <TextBlock Style="{StaticResource CuHintFlush}" Margin="0,4,0,12"
+                       Text="Extends the blur past the border. Set to 1 and lower the border opacity for a soft bleed."/>
+
+            <Border Style="{StaticResource CuSectionBar}">
+                <TextBlock Text="BACKGROUND &amp; BORDER" Style="{StaticResource CuSectionTitle}"/>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,8">
+                <TextBlock Text="Background" Style="{StaticResource CuLabel}" Width="120"/>
+                <controls:ColorPickerButton SelectedColor="{Binding Settings.BackgroundColor}"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,2">
+                <TextBlock Text="Background opacity" Style="{StaticResource CuLabel}" Width="120"/>
+                <Slider Style="{StaticResource CuSlider}" Width="240" Minimum="0" Maximum="255"
+                        Value="{Binding Settings.BackgroundOpacity}"/>
+                <TextBlock Style="{StaticResource CuValue}" Text="{Binding Settings.BackgroundOpacity, StringFormat='{}{0:0}'}"/>
+            </StackPanel>
+            <TextBlock Style="{StaticResource CuHintFlush}" Margin="0,4,0,10"
+                       Text="Lower values show more of the blur."/>
+
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,8">
+                <TextBlock Text="Border" Style="{StaticResource CuLabel}" Width="120"/>
+                <controls:ColorPickerButton SelectedColor="{Binding Settings.BorderColor}"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,8">
+                <TextBlock Text="Border thickness" Style="{StaticResource CuLabel}" Width="120"/>
+                <Slider Style="{StaticResource CuSlider}" Width="240" Minimum="0" Maximum="5"
+                        TickFrequency="1" IsSnapToTickEnabled="True"
+                        Value="{Binding Settings.BorderThickness}"/>
+                <TextBlock Style="{StaticResource CuValue}" Text="{Binding Settings.BorderThickness, StringFormat='{}{0:0} px'}"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,8">
+                <TextBlock Text="Border opacity" Style="{StaticResource CuLabel}" Width="120"/>
+                <Slider Style="{StaticResource CuSlider}" Width="240" Minimum="0" Maximum="255"
+                        Value="{Binding Settings.BorderOpacity}"/>
+                <TextBlock Style="{StaticResource CuValue}" Text="{Binding Settings.BorderOpacity, StringFormat='{}{0:0}'}"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,2">
+                <TextBlock Text="Corner radius" Style="{StaticResource CuLabel}" Width="120"/>
+                <Slider Style="{StaticResource CuSlider}" Width="240" Minimum="0" Maximum="32"
+                        Value="{Binding Settings.CornerRadius}"/>
+                <TextBlock Style="{StaticResource CuValue}" Text="{Binding Settings.CornerRadius, StringFormat='{}{0:0} px'}"/>
+            </StackPanel>
+            <TextBlock Style="{StaticResource CuWarningFlush}" Margin="0,4,0,12"
+                       Text="Windows' blur ignores corner radius and leaves dark corners. Turn blur off to use rounded corners."/>
+
+            <Border Style="{StaticResource CuSectionBar}">
+                <TextBlock Text="VIGNETTE" Style="{StaticResource CuSectionTitle}"/>
+            </Border>
+
+            <CheckBox Style="{StaticResource CuToggle}" Content="Enable vignette"
+                      IsChecked="{Binding Settings.EnableVignette}"/>
+            <TextBlock Style="{StaticResource CuHint}"
+                       Text="Darkens the edges for a cinematic look. Experimental."/>
+
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,8">
+                <TextBlock Text="Vignette colour" Style="{StaticResource CuLabel}" Width="120"/>
+                <controls:ColorPickerButton SelectedColor="{Binding Settings.VignetteColor}"
+                                            IsEnabled="{Binding Settings.EnableVignette}"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,8">
+                <TextBlock Text="Vignette opacity" Style="{StaticResource CuLabel}" Width="120"/>
+                <Slider Style="{StaticResource CuSlider}" Width="240" Minimum="0" Maximum="255"
+                        Value="{Binding Settings.VignetteOpacity}" IsEnabled="{Binding Settings.EnableVignette}"/>
+                <TextBlock Style="{StaticResource CuValue}" Text="{Binding Settings.VignetteOpacity, StringFormat='{}{0:0}'}"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,2">
+                <TextBlock Text="Vignette size" Style="{StaticResource CuLabel}" Width="120"/>
+                <Slider Style="{StaticResource CuSlider}" Width="240" Minimum="50" Maximum="200"
+                        Value="{Binding Settings.VignetteSize}" IsEnabled="{Binding Settings.EnableVignette}"/>
+                <TextBlock Style="{StaticResource CuValue}" Text="{Binding Settings.VignetteSize, StringFormat='{}{0:0}'}"/>
+            </StackPanel>
+            <TextBlock Style="{StaticResource CuHintFlush}" Margin="0,4,0,12"
+                       Text="Smaller values make a tighter vignette."/>
+
+            <Button Style="{StaticResource CuButton}" Content="Preview pop-up" Margin="0,8,0,0"
+                    Command="{Binding PreviewNotificationCommand}"/>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

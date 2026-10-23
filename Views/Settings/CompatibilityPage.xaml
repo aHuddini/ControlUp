@@ -1,0 +1,40 @@
+<UserControl x:Class="ControlUp.Views.Settings.CompatibilityPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/ControlUp;component/Views/Settings/SettingsResources.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <ScrollViewer Style="{StaticResource CuPage}">
+        <StackPanel MaxWidth="820" HorizontalAlignment="Stretch">
+
+            <TextBlock Text="Compatibility" Style="{StaticResource CuPageTitle}"/>
+            <TextBlock Style="{StaticResource CuPageSubtitle}"
+                       Text="Workarounds for conflicts with other extensions. Leave these off unless something is wrong."/>
+
+            <Border Style="{StaticResource CuSectionBar}">
+                <TextBlock Text="FULLSCREEN SWITCH" Style="{StaticResource CuSectionTitle}"/>
+            </Border>
+
+            <CheckBox Style="{StaticResource CuToggle}" Content="Use the alternative fullscreen switch method"
+                      IsChecked="{Binding Settings.UseAlternativeFullscreenSwitch}"/>
+            <TextBlock Style="{StaticResource CuHint}"
+                       Text="Asks the running Playnite to switch with its --startfullscreen flag, instead of launching Playnite.FullscreenApp.exe directly. Try this if Playnite crashes when switching to Fullscreen; it may not resolve every conflict."/>
+
+            <Border Style="{StaticResource CuCardWarn}" Margin="0,10,0,12">
+                <StackPanel>
+                    <TextBlock Text="Known incompatible extensions" Style="{StaticResource CuCardTitle}"
+                               Foreground="{StaticResource CuWarn}"/>
+                    <TextBlock Style="{StaticResource CuHintFlush}" Margin="0,0,0,0"
+                               Text="Playnite Overlay (github.com/hikaps/playnite-overlay) crashes Playnite when ControlUp is installed. See Help → Troubleshooting."/>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

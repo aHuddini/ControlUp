@@ -1,0 +1,54 @@
+<UserControl x:Class="ControlUp.Views.Settings.DiagnosticsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/ControlUp;component/Views/Settings/SettingsResources.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <ScrollViewer Style="{StaticResource CuPage}">
+        <StackPanel MaxWidth="820" HorizontalAlignment="Stretch">
+
+            <TextBlock Text="Diagnostics" Style="{StaticResource CuPageTitle}"/>
+            <TextBlock Style="{StaticResource CuPageSubtitle}"
+                       Text="For tracking down a problem. Leave logging off for normal use."/>
+
+            <Border Style="{StaticResource CuSectionBar}">
+                <TextBlock Text="LOGGING" Style="{StaticResource CuSectionTitle}"/>
+            </Border>
+
+            <CheckBox Style="{StaticResource CuToggle}" Content="Enable detailed logging"
+                      IsChecked="{Binding Settings.EnableLogging}"/>
+            <TextBlock Style="{StaticResource CuHint}"
+                       Text="Writes controller detection, hotkey presses and other events to ControlUp.log in the extension folder."/>
+
+            <Button Style="{StaticResource CuButton}" Content="Open extension folder" Margin="0,2,0,0"
+                    Command="{Binding OpenLogsFolderCommand}"/>
+            <TextBlock Style="{StaticResource CuHintFlush}" Margin="0,4,0,12"
+                       Text="Where ControlUp.log and the extension's files live."/>
+
+            <Border Style="{StaticResource CuSectionBar}">
+                <TextBlock Text="CONTROLLER DETECTION" Style="{StaticResource CuSectionTitle}"/>
+            </Border>
+
+            <Button Style="{StaticResource CuButton}" Content="Detect controllers" Margin="0,2,0,0"
+                    Command="{Binding DetectControllersCommand}"/>
+            <TextBlock Style="{StaticResource CuHintFlush}" Margin="0,4,0,8"
+                       Text="Scans for connected controllers and adapters to check what Playnite and Windows can see."/>
+
+            <!-- A recessed well, like the text box, holding read-only monospace output. -->
+            <Border Background="{StaticResource CuWellFace}" BorderBrush="{StaticResource CuWellRim}"
+                    BorderThickness="1" CornerRadius="4" Height="160" SnapsToDevicePixels="True">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="8,6">
+                    <TextBlock Text="{Binding DetectedControllersText}" TextWrapping="Wrap"
+                               FontFamily="Consolas" FontSize="10.5" Foreground="{StaticResource CuText}"/>
+                </ScrollViewer>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

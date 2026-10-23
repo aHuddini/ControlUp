@@ -1,0 +1,58 @@
+<UserControl x:Class="ControlUp.Views.Settings.CreditsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/ControlUp;component/Views/Settings/SettingsResources.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <ScrollViewer Style="{StaticResource CuPage}">
+        <StackPanel MaxWidth="820" HorizontalAlignment="Stretch">
+
+            <TextBlock Text="Credits" Style="{StaticResource CuPageTitle}"/>
+            <TextBlock Style="{StaticResource CuPageSubtitle}"
+                       Text="The people who helped ControlUp get here."/>
+
+            <Border Style="{StaticResource CuSectionBar}">
+                <TextBlock Text="SPECIAL THANKS" Style="{StaticResource CuSectionTitle}"/>
+            </Border>
+
+            <TextBlock Style="{StaticResource CuLabel}" FontSize="12.5" FontWeight="SemiBold">
+                <Hyperlink Style="{StaticResource CuLink}" NavigateUri="https://www.reddit.com/user/Crowcz" RequestNavigate="Hyperlink_RequestNavigate">u/Crowcz</Hyperlink>
+            </TextBlock>
+            <TextBlock Style="{StaticResource CuHintFlush}" Margin="0,2,0,12"
+                       Text="Quickly updated the Playnite SDK and provided pre-release test builds, so ControlUp could adapt to SDK 6.15 ahead of the public release."/>
+
+            <TextBlock Style="{StaticResource CuLabel}" FontSize="12.5" FontWeight="SemiBold">
+                <Hyperlink Style="{StaticResource CuLink}" NavigateUri="https://www.reddit.com/user/Amazing_Emergency_69" RequestNavigate="Hyperlink_RequestNavigate">u/Amazing_Emergency_69</Hyperlink>
+            </TextBlock>
+            <TextBlock Style="{StaticResource CuHintFlush}" Margin="0,2,0,12"
+                       Text="Tested extensively and gave feedback throughout the extension's whole life."/>
+
+            <TextBlock Style="{StaticResource CuLabel}" FontSize="12.5" FontWeight="SemiBold">
+                <Hyperlink Style="{StaticResource CuLink}" NavigateUri="https://www.reddit.com/r/playnite/" RequestNavigate="Hyperlink_RequestNavigate">r/playnite</Hyperlink>
+            </TextBlock>
+            <TextBlock Style="{StaticResource CuHintFlush}" Margin="0,2,0,12"
+                       Text="For the warm reception and patience while early bugs were ironed out."/>
+
+            <Border Style="{StaticResource CuSectionBar}">
+                <TextBlock Text="LINKS" Style="{StaticResource CuSectionTitle}"/>
+            </Border>
+
+            <TextBlock Style="{StaticResource CuLabel}" Margin="0,2,0,6">
+                <Hyperlink Style="{StaticResource CuLink}" NavigateUri="https://github.com/aHuddini/ControlUp" RequestNavigate="Hyperlink_RequestNavigate">GitHub repository</Hyperlink>
+            </TextBlock>
+            <TextBlock Style="{StaticResource CuLabel}" Margin="0,0,0,6">
+                <Hyperlink Style="{StaticResource CuLink}" NavigateUri="https://github.com/aHuddini/ControlUp/issues" RequestNavigate="Hyperlink_RequestNavigate">Report issues</Hyperlink>
+            </TextBlock>
+            <TextBlock Style="{StaticResource CuLabel}" Margin="0,0,0,6">
+                <Hyperlink Style="{StaticResource CuLink}" NavigateUri="https://ko-fi.com/Z8Z11SG2IK" RequestNavigate="Hyperlink_RequestNavigate">Support on Ko-fi</Hyperlink>
+            </TextBlock>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

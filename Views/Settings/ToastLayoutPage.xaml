@@ -1,0 +1,97 @@
+<UserControl x:Class="ControlUp.Views.Settings.ToastLayoutPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:ControlUp">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/ControlUp;component/Views/Settings/SettingsResources.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <local:EnumDescriptionConverter x:Key="EnumDescriptionConverter"/>
+            <DataTemplate x:Key="EnumDescriptionTemplate">
+                <TextBlock Text="{Binding Converter={StaticResource EnumDescriptionConverter}}" TextTrimming="CharacterEllipsis"/>
+            </DataTemplate>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <ScrollViewer Style="{StaticResource CuPage}">
+        <StackPanel MaxWidth="820" HorizontalAlignment="Stretch">
+
+            <TextBlock Text="Toast layout" Style="{StaticResource CuPageTitle}"/>
+            <TextBlock Style="{StaticResource CuPageSubtitle}"
+                       Text="Brief, non-blocking notices for things like switching straight to Fullscreen mode. Separate from the confirmation pop-up."/>
+
+            <Border Style="{StaticResource CuSectionBar}">
+                <TextBlock Text="TOASTS" Style="{StaticResource CuSectionTitle}"/>
+            </Border>
+
+            <CheckBox Style="{StaticResource CuToggle}" Content="Enable toast notifications"
+                      IsChecked="{Binding Settings.EnableToastNotifications}"/>
+            <TextBlock Style="{StaticResource CuHint}"
+                       Text="Shown when ControlUp switches modes without asking, and for other events."/>
+
+            <Border Style="{StaticResource CuSectionBar}">
+                <TextBlock Text="STYLE PRESET" Style="{StaticResource CuSectionTitle}"/>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,2">
+                <TextBlock Text="Quick style" Style="{StaticResource CuLabel}" Width="120"/>
+                <ComboBox Style="{StaticResource CuComboBox}" Width="300"
+                          ItemsSource="{Binding AvailableToastStylePresets}"
+                          SelectedItem="{Binding SelectedToastStylePreset}"
+                          ItemTemplate="{StaticResource EnumDescriptionTemplate}"/>
+            </StackPanel>
+            <TextBlock Style="{StaticResource CuHintFlush}" Margin="120,4,0,12"
+                       Text="Presets keep blur opacity at 40 or below so the acrylic effect shows."/>
+
+            <Border Style="{StaticResource CuSectionBar}">
+                <TextBlock Text="POSITION &amp; SIZE" Style="{StaticResource CuSectionTitle}"/>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,8">
+                <TextBlock Text="Screen position" Style="{StaticResource CuLabel}" Width="120"/>
+                <ComboBox Style="{StaticResource CuComboBox}" Width="300"
+                          SelectedIndex="{Binding Settings.ToastPosition}">
+                    <ComboBoxItem Content="Top right"/>
+                    <ComboBoxItem Content="Top left"/>
+                    <ComboBoxItem Content="Bottom right"/>
+                    <ComboBoxItem Content="Bottom left"/>
+                    <ComboBoxItem Content="Top center"/>
+                    <ComboBoxItem Content="Bottom center"/>
+                </ComboBox>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,8">
+                <TextBlock Text="Edge margin" Style="{StaticResource CuLabel}" Width="120"/>
+                <Slider Style="{StaticResource CuSlider}" Width="240" Minimum="0" Maximum="100"
+                        Value="{Binding Settings.ToastEdgeMargin}"/>
+                <TextBlock Style="{StaticResource CuValue}" Text="{Binding Settings.ToastEdgeMargin, StringFormat='{}{0:0} px'}"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,8">
+                <TextBlock Text="Width" Style="{StaticResource CuLabel}" Width="120"/>
+                <Slider Style="{StaticResource CuSlider}" Width="240" Minimum="200" Maximum="600"
+                        TickFrequency="1" IsSnapToTickEnabled="True" SmallChange="1" LargeChange="10"
+                        Value="{Binding Settings.ToastWidth}"/>
+                <TextBlock Style="{StaticResource CuValue}" Text="{Binding Settings.ToastWidth, StringFormat='{}{0:F0} px'}"/>
+            </StackPanel>
+
+            <Border Style="{StaticResource CuSectionBar}">
+                <TextBlock Text="TIMING" Style="{StaticResource CuSectionTitle}"/>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,2">
+                <TextBlock Text="Display for" Style="{StaticResource CuLabel}" Width="120"/>
+                <Slider Style="{StaticResource CuSlider}" Width="240" Minimum="1000" Maximum="10000"
+                        TickFrequency="1000" IsSnapToTickEnabled="True"
+                        Value="{Binding Settings.ToastDurationMs}"/>
+                <TextBlock Style="{StaticResource CuValue}" Text="{Binding Settings.ToastDurationMs, StringFormat='{}{0} ms'}"/>
+            </StackPanel>
+
+            <Button Style="{StaticResource CuButton}" Content="Preview toast" Margin="0,18,0,0"
+                    Command="{Binding PreviewToastCommand}"/>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

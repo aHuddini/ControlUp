@@ -1,0 +1,34 @@
+<UserControl x:Class="ControlUp.Views.Settings.SetupPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/ControlUp;component/Views/Settings/SettingsResources.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <ScrollViewer Style="{StaticResource CuPage}">
+        <StackPanel MaxWidth="820" HorizontalAlignment="Stretch">
+
+            <TextBlock Text="Setup" Style="{StaticResource CuPageTitle}"/>
+            <TextBlock Style="{StaticResource CuPageSubtitle}"
+                       Text="ControlUp hears your controller through Playnite's controller support, which is off by default."/>
+
+            <Border Style="{StaticResource CuCardWarn}">
+                <StackPanel>
+                    <TextBlock Text="Enable controller input in Playnite" Style="{StaticResource CuCardTitle}"
+                               Foreground="{StaticResource CuWarn}"/>
+                    <TextBlock Style="{StaticResource CuBodyStep}" Text="1.  Open Playnite's Settings."/>
+                    <TextBlock Style="{StaticResource CuBodyStep}" Text="2.  Go to Input."/>
+                    <TextBlock Style="{StaticResource CuBodyStep}" FontWeight="SemiBold"
+                               Text="3.  Enable &quot;game controller API support&quot;."/>
+                    <TextBlock Style="{StaticResource CuBodyStep}" Text="4.  Click Save."/>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

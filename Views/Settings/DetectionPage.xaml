@@ -1,0 +1,67 @@
+<UserControl x:Class="ControlUp.Views.Settings.DetectionPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:ControlUp">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/ControlUp;component/Views/Settings/SettingsResources.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <local:EnumDescriptionConverter x:Key="EnumDescriptionConverter"/>
+            <DataTemplate x:Key="EnumDescriptionTemplate">
+                <TextBlock Text="{Binding Converter={StaticResource EnumDescriptionConverter}}" TextTrimming="CharacterEllipsis"/>
+            </DataTemplate>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <ScrollViewer Style="{StaticResource CuPage}">
+        <StackPanel MaxWidth="820" HorizontalAlignment="Stretch">
+
+            <TextBlock Text="Detection" Style="{StaticResource CuPageTitle}"/>
+            <TextBlock Style="{StaticResource CuPageSubtitle}"
+                       Text="When a controller connects in Desktop mode, ControlUp offers to switch to Fullscreen. Accept with A, cancel with B."/>
+
+            <!-- First, and boxed in gold: nothing else on any page works without it. -->
+            <Border Style="{StaticResource CuCardWarn}">
+                <StackPanel>
+                    <TextBlock Text="Required: enable controller input in Playnite" Style="{StaticResource CuCardTitle}"
+                               Foreground="{StaticResource CuWarn}"/>
+                    <TextBlock Style="{StaticResource CuHintFlush}" Margin="0,0,0,0">
+                        <Run Text="Playnite → Settings → Input →"/>
+                        <Run Text="Enable &quot;game controller API support&quot;" FontWeight="SemiBold" Foreground="{StaticResource CuText}"/><Run Text=". Off by default in Playnite. Full steps under Help → Setup."/>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CuSectionBar}">
+                <TextBlock Text="CONTROLLER CONNECTION" Style="{StaticResource CuSectionTitle}"/>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,2">
+                <TextBlock Text="Detection mode" Style="{StaticResource CuLabel}" Width="120"/>
+                <ComboBox Style="{StaticResource CuComboBox}" Width="420"
+                          ItemsSource="{Binding AvailableTriggerModes}"
+                          SelectedItem="{Binding Settings.FullscreenTriggerMode}"
+                          ItemTemplate="{StaticResource EnumDescriptionTemplate}"/>
+            </StackPanel>
+            <TextBlock Style="{StaticResource CuHintFlush}" Margin="120,4,0,12"
+                       Text="When to offer the switch to Fullscreen mode."/>
+
+            <CheckBox Style="{StaticResource CuToggle}" Content="Skip the pop-up on connection"
+                      IsChecked="{Binding Settings.SkipPopupOnConnection}"/>
+            <TextBlock Style="{StaticResource CuHint}"
+                       Text="Switches straight to Fullscreen mode, with a toast instead of the pop-up."/>
+
+            <Border Style="{StaticResource CuSectionBar}">
+                <TextBlock Text="POP-UP &amp; TOAST CONTENT" Style="{StaticResource CuSectionTitle}"/>
+            </Border>
+
+            <CheckBox Style="{StaticResource CuToggle}" Content="Hide the controller name"
+                      IsChecked="{Binding Settings.HideControllerName}"/>
+            <TextBlock Style="{StaticResource CuHint}"
+                       Text="Shows a generic &quot;Controller has been connected&quot; message instead of the specific controller's name."/>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

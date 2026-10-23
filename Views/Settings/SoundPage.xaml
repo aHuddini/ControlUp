@@ -1,0 +1,44 @@
+<UserControl x:Class="ControlUp.Views.Settings.SoundPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/ControlUp;component/Views/Settings/SettingsResources.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <ScrollViewer Style="{StaticResource CuPage}">
+        <StackPanel MaxWidth="820" HorizontalAlignment="Stretch">
+
+            <TextBlock Text="Sound" Style="{StaticResource CuPageTitle}"/>
+            <TextBlock Style="{StaticResource CuPageSubtitle}"
+                       Text="Play a sound when ControlUp is triggered."/>
+
+            <Border Style="{StaticResource CuCard}">
+                <StackPanel>
+                    <TextBlock Text="Requires UniPlaySong 1.7.2 or later" Style="{StaticResource CuCardTitle}"/>
+                    <TextBlock Style="{StaticResource CuHintFlush}" Margin="0,0,0,0"
+                               Text="UniPlaySong provides the sound. Choose which one plays in its Gamification settings, where the ControlUp sound must also be enabled. These options do nothing without it."/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CuSectionBar}">
+                <TextBlock Text="PLAY SOUND ON" Style="{StaticResource CuSectionTitle}"/>
+            </Border>
+
+            <CheckBox Style="{StaticResource CuToggle}" Content="Controller connection"
+                      IsChecked="{Binding Settings.EnableDetectSound}"/>
+            <TextBlock Style="{StaticResource CuHint}"
+                       Text="Plays when a controller connection triggers ControlUp."/>
+
+            <CheckBox Style="{StaticResource CuToggle}" Content="Hotkey"
+                      IsChecked="{Binding Settings.EnableHotkeySound}"/>
+            <TextBlock Style="{StaticResource CuHint}"
+                       Text="Plays when your controller hotkey triggers ControlUp. On by default."/>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

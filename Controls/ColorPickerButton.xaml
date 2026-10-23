@@ -5,15 +5,19 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              mc:Ignorable="d"
              d:DesignHeight="30" d:DesignWidth="180">
-    <Button x:Name="PickerButton" Click="PickerButton_Click" Padding="4" HorizontalAlignment="Left">
+    <!-- Dynamic, not static: this control is built before it joins the settings page that
+         merges SettingsResources.xaml, so the kit's styles only resolve once it is in the tree. -->
+    <Button x:Name="PickerButton" Click="PickerButton_Click" Padding="4,3,10,3"
+            Style="{DynamicResource CuButton}">
         <StackPanel Orientation="Horizontal">
             <Border x:Name="ColorPreview"
-                    Width="24" Height="24"
-                    BorderBrush="#808080" BorderThickness="1"
-                    CornerRadius="2" Margin="0,0,8,0"/>
+                    Width="18" Height="18"
+                    BorderBrush="{DynamicResource CuStrokeHi}" BorderThickness="1"
+                    CornerRadius="3" Margin="0,0,8,0"/>
             <TextBlock x:Name="ColorHexText"
                        VerticalAlignment="Center"
                        FontFamily="Consolas"
+                       Foreground="{DynamicResource CuText}"
                        Text="#000000"/>
         </StackPanel>
     </Button>

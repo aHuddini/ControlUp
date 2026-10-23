@@ -4,10 +4,16 @@
 
 ### Fullscreen mode support
 
-- **Minimize on controller disconnect**: ControlUp now works in Fullscreen mode too. Optionally minimize Playnite when the last controller disconnects (Settings → Fullscreen tab). Off by default. Never minimizes while a game is running.
+- **Minimize on controller disconnect**: ControlUp now works in Fullscreen mode too. Optionally minimize Playnite when the last controller disconnects (Settings → Fullscreen). Off by default. Never minimizes while a game is running.
 - **Restore on reconnect**: When a controller reconnects, Fullscreen is restored — only if ControlUp minimized it. Uses Playnite's own window restore, so controller navigation works right away.
 - **Minimize delay**: Configurable grace period (0–30s, default 3s) so a brief wireless dropout doesn't minimize Playnite.
 - Disconnect detection in Fullscreen uses Playnite's controller API only and ignores controllers disabled in Playnite's settings.
+
+### Settings redesign
+
+- **New settings layout**: a left rail of groups (General, Fullscreen, Pop-Up, Toasts, Sound, Advanced, Help) with pages along the top, in the same style as UniPlaySong, SuperScroll and ImageRotater, coloured after the ControlUp logo.
+- **Advanced group**: Diagnostics, Compatibility and Backup moved out of the main pages.
+- **Help group**: Setup, Troubleshooting and Credits. Troubleshooting no longer claims DirectInput controllers are slower or use more CPU; Playnite reads every controller the same way.
 
 ## Version 2.5.3 (August 13, 2026)
 

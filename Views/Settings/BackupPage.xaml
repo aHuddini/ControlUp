@@ -1,0 +1,44 @@
+<UserControl x:Class="ControlUp.Views.Settings.BackupPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/ControlUp;component/Views/Settings/SettingsResources.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <ScrollViewer Style="{StaticResource CuPage}">
+        <StackPanel MaxWidth="820" HorizontalAlignment="Stretch">
+
+            <TextBlock Text="Backup &amp; restore" Style="{StaticResource CuPageTitle}"/>
+            <TextBlock Style="{StaticResource CuPageSubtitle}"
+                       Text="Save your ControlUp settings to a file you can keep or move to another PC, then restore them after a reinstall or on a new machine."/>
+
+            <Border Style="{StaticResource CuCard}">
+                <StackPanel>
+                    <TextBlock Text="Export" Style="{StaticResource CuCardTitle}"/>
+                    <TextBlock Style="{StaticResource CuHintFlush}"
+                               Text="Saves every setting to a .json file you choose."/>
+                    <Button Style="{StaticResource CuButton}" Content="Export settings…"
+                            Command="{Binding ExportSettingsCommand}"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CuCard}">
+                <StackPanel>
+                    <TextBlock Text="Import" Style="{StaticResource CuCardTitle}"/>
+                    <TextBlock Style="{StaticResource CuHintFlush}"
+                               Text="Replaces your current settings with a previously exported .json file. You are asked to confirm, and nothing changes if the file is invalid."/>
+                    <TextBlock Style="{StaticResource CuWarningFlush}"
+                               Text="This overwrites your current settings."/>
+                    <Button Style="{StaticResource CuButton}" Content="Import settings…"
+                            Command="{Binding ImportSettingsCommand}"/>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

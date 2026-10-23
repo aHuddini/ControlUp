@@ -1,0 +1,92 @@
+<UserControl x:Class="ControlUp.Views.Settings.TroubleshootingPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/ControlUp;component/Views/Settings/SettingsResources.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <ScrollViewer Style="{StaticResource CuPage}">
+        <StackPanel MaxWidth="820" HorizontalAlignment="Stretch">
+
+            <TextBlock Text="Troubleshooting" Style="{StaticResource CuPageTitle}"/>
+            <TextBlock Style="{StaticResource CuPageSubtitle}"
+                       Text="Known problems and their fixes. Start with Help → Setup if nothing happens at all."/>
+
+            <!-- One card per problem: each is a lookup, read when it applies. -->
+            <Border Style="{StaticResource CuCard}">
+                <StackPanel>
+                    <TextBlock Text="Fullscreen mode won't launch" Style="{StaticResource CuCardTitle}"/>
+                    <TextBlock Style="{StaticResource CuBody}"
+                               Text="The pop-up closes after pressing Yes, but Fullscreen mode never appears. Windows SmartScreen may be blocking Playnite.FullscreenApp.exe, because ControlUp launches it as a new process."/>
+                    <TextBlock Style="{StaticResource CuBodyStep}" Text="1.  Open your Playnite installation folder."/>
+                    <TextBlock Style="{StaticResource CuBodyStep}" Text="2.  Right-click Playnite.FullscreenApp.exe and choose Properties."/>
+                    <TextBlock Style="{StaticResource CuBodyStep}" Text="3.  At the bottom of the General tab, tick Unblock if it is there."/>
+                    <TextBlock Style="{StaticResource CuBodyStep}" Text="4.  Click Apply, then OK."/>
+                    <TextBlock Style="{StaticResource CuHintFlush}" Margin="0,8,0,0"
+                               Text="Or run Playnite.FullscreenApp.exe yourself once and choose &quot;Run anyway&quot; when SmartScreen asks."/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CuCard}">
+                <StackPanel>
+                    <TextBlock Text="Playnite crashes" Style="{StaticResource CuCardTitle}"/>
+                    <TextBlock Style="{StaticResource CuBody}"
+                               Text="Playnite crashes or closes when a controller connects or disconnects, when switching to Fullscreen, or on the hotkey. This is an incompatibility with another extension, usually one that hooks window management or draws an overlay."/>
+                    <TextBlock Style="{StaticResource CuWarningFlush}"
+                               Text="Known: Playnite Overlay (github.com/hikaps/playnite-overlay)."/>
+                    <TextBlock Style="{StaticResource CuBodyStep}" Text="1.  Disable extensions one at a time to find the one that conflicts."/>
+                    <TextBlock Style="{StaticResource CuBodyStep}" Text="2.  Report it to that extension's developers."/>
+                    <TextBlock Style="{StaticResource CuBodyStep}" Text="3.  Try Advanced → Compatibility → alternative fullscreen switch method. It may not resolve every conflict."/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CuCard}">
+                <StackPanel>
+                    <TextBlock Text="Hotkey not working" Style="{StaticResource CuCardTitle}"/>
+                    <TextBlock Style="{StaticResource CuBodyStep}" Text="1.  Check the hotkey is enabled under General → Hotkey."/>
+                    <TextBlock Style="{StaticResource CuBodyStep}" Text="2.  Check the controller is enabled in Playnite → Settings → Input."/>
+                    <TextBlock Style="{StaticResource CuBodyStep}" Text="3.  Run Advanced → Diagnostics → Detect controllers to confirm it is seen."/>
+                    <TextBlock Style="{StaticResource CuBodyStep}" Text="4.  For Guide / PS button hotkeys, turn on Require a long press."/>
+                    <TextBlock Style="{StaticResource CuHintFlush}" Margin="0,8,0,0"
+                               Text="Xbox Game Bar and Steam can take the Guide button for themselves. A two-button combination avoids that."/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CuCard}">
+                <StackPanel>
+                    <TextBlock Text="XInput and DirectInput controllers" Style="{StaticResource CuCardTitle}"/>
+                    <TextBlock Style="{StaticResource CuBody}"
+                               Text="Playnite reads every controller through SDL, and ControlUp only listens to Playnite, so XInput and DirectInput controllers behave the same: same detection, same hotkey response."/>
+                    <TextBlock Style="{StaticResource CuBody}"
+                               Text="Third-party pads with several modes (8BitDo, PowerA and others) usually report a cleaner name and button layout in XInput mode. Most 8BitDo pads switch mode by holding a button while powering on - check the manual."/>
+                    <TextBlock Style="{StaticResource CuBody}" Margin="0,1,0,0"
+                               Text="DualSense (PS5) and DualShock 4 (PS4) have no XInput mode and don't need one: Playnite supports them directly."/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CuCard}">
+                <StackPanel>
+                    <TextBlock Text="Controller shows as &quot;XInput Controller #1&quot;" Style="{StaticResource CuCardTitle}"/>
+                    <TextBlock Style="{StaticResource CuBody}" Margin="0,0,0,0"
+                               Text="Normal, and nothing is wrong. In XInput mode Windows identifies controllers by slot number only, with no device name. ControlUp shows the name Playnite reports, and Playnite's Settings → Input shows the same one."/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CuCard}">
+                <StackPanel>
+                    <TextBlock Text="Still stuck?" Style="{StaticResource CuCardTitle}"/>
+                    <TextBlock Style="{StaticResource CuBody}"
+                               Text="Turn on detailed logging under Advanced → Diagnostics, reproduce the problem, then report it with both logs at github.com/aHuddini/ControlUp/issues."/>
+                    <TextBlock Style="{StaticResource CuBodyStep}" Text="•  ControlUp.log - in the extension folder (Advanced → Diagnostics → Open extension folder)"/>
+                    <TextBlock Style="{StaticResource CuBodyStep}" Text="•  playnite.log - %AppData%\Playnite\playnite.log"/>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

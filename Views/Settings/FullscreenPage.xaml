@@ -1,0 +1,49 @@
+<UserControl x:Class="ControlUp.Views.Settings.FullscreenPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/ControlUp;component/Views/Settings/SettingsResources.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <ScrollViewer Style="{StaticResource CuPage}">
+        <StackPanel MaxWidth="820" HorizontalAlignment="Stretch">
+
+            <TextBlock Text="Fullscreen" Style="{StaticResource CuPageTitle}"/>
+            <TextBlock Style="{StaticResource CuPageSubtitle}"
+                       Text="Applies while Playnite is in Fullscreen mode. Set it here in Desktop mode; it takes effect the next time Fullscreen starts."/>
+
+            <Border Style="{StaticResource CuSectionBar}">
+                <TextBlock Text="CONTROLLER DISCONNECT" Style="{StaticResource CuSectionTitle}"/>
+            </Border>
+
+            <CheckBox Style="{StaticResource CuToggle}" Content="Minimize Playnite when the last controller disconnects"
+                      IsChecked="{Binding Settings.MinimizeOnDisconnectInFullscreen}"/>
+            <TextBlock Style="{StaticResource CuHint}"
+                       Text="Never while a game is running. Controllers disabled in Playnite's Input settings don't count as connected."/>
+
+            <CheckBox Style="{StaticResource CuToggleChild}" Content="Restore Fullscreen when a controller reconnects"
+                      IsChecked="{Binding Settings.RestoreOnReconnectInFullscreen}"
+                      IsEnabled="{Binding Settings.MinimizeOnDisconnectInFullscreen}"/>
+            <TextBlock Style="{StaticResource CuHintIndented}"
+                       Text="Only restores if ControlUp was the one that minimized it."/>
+
+            <StackPanel Orientation="Horizontal" Margin="0,10,0,2">
+                <TextBlock Text="Minimize delay" Style="{StaticResource CuLabel}" Width="120"/>
+                <Slider Style="{StaticResource CuSlider}" Width="240"
+                        Minimum="0" Maximum="30" TickFrequency="1" IsSnapToTickEnabled="True"
+                        Value="{Binding Settings.MinimizeOnDisconnectDelaySeconds}"
+                        IsEnabled="{Binding Settings.MinimizeOnDisconnectInFullscreen}"/>
+                <TextBlock Style="{StaticResource CuValue}"
+                           Text="{Binding Settings.MinimizeOnDisconnectDelaySeconds, StringFormat='{}{0} s'}"/>
+            </StackPanel>
+            <TextBlock Style="{StaticResource CuHintFlush}" Margin="0,4,0,12"
+                       Text="Wait this long before minimizing, so a brief wireless dropout doesn't minimize Playnite. A reconnect inside the delay cancels it."/>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
