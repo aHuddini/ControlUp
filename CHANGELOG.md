@@ -1,6 +1,6 @@
 # ControlUp Changelog
 
-## Version 2.5.4 (October 23, 2026)
+## Version 2.5.4 (October 24, 2026)
 
 ### Fullscreen mode support
 
